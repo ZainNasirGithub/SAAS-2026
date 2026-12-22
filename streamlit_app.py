@@ -235,7 +235,21 @@ st.markdown("""
     }
 </style>
 """, unsafe_allow_html=True)
+  st.markdown("""
+<style>
     /* Smooth pop/pulse on the primary "Audit User Story" button every 3 seconds */
+    @keyframes buttonPop {
+        0%, 80%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 75, 75, 0.0); }
+        88%           { transform: scale(1.06); box-shadow: 0 0 12px 4px rgba(255, 75, 75, 0.45); }
+        94%           { transform: scale(1.02); box-shadow: 0 0 6px 2px rgba(255, 75, 75, 0.2); }
+    }
+
+    div[data-testid="stButton"] button[kind="primary"] {
+        animation: buttonPop 3s ease-in-out infinite !important;
+    }
+</style>
+""", unsafe_allow_html=True)
+
     @keyframes buttonPop {
         0%, 80%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 75, 75, 0.0); }
         88%           { transform: scale(1.06); box-shadow: 0 0 12px 4px rgba(255, 75, 75, 0.45); }
