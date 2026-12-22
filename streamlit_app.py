@@ -208,3 +208,30 @@ if st.session_state.history:
     st.dataframe(hist_df, use_container_width=True)
     csv = hist_df.to_csv(index=False).encode("utf-8")
     st.download_button("Download Matrix as CSV", data=csv, file_name="traceability_matrix.csv", mime="text/csv")
+st.markdown("""
+<style>
+    /* Set entire dashboard font to Times New Roman */
+    html, body, .stApp, [data-testid="stSidebar"], [data-testid="stAppViewContainer"] * {
+        font-family: "Times New Roman", Times, serif !important;
+    }
+
+    /* Cycle through 5 clean background colors every 5 seconds (25s total loop) */
+    @keyframes colorCycle {
+        0%, 19%   { background-color: #EFF6FF; } /* 1. Soft Ice Blue */
+        20%, 39%  { background-color: #ECFDF5; } /* 2. Soft Mint Green */
+        40%, 59%  { background-color: #FFFBEB; } /* 3. Soft Warm Cream */
+        60%, 79%  { background-color: #F5F3FF; } /* 4. Soft Lavender */
+        80%, 99%  { background-color: #FFF1F2; } /* 5. Soft Rose Tint */
+        100%      { background-color: #EFF6FF; }
+    }
+
+    .stApp {
+        animation: colorCycle 25s ease-in-out infinite !important;
+    }
+
+    /* Keep sidebar slightly tinted to match cleanly */
+    [data-testid="stSidebar"] {
+        background-color: rgba(255, 255, 255, 0.78) !important;
+    }
+</style>
+""", unsafe_allow_html=True)
